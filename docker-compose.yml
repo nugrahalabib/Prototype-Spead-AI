@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: ./backend
+    container_name: grou_ai_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    # Baris pemasang interkom
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - db
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build: ./frontend
+    container_name: grou_ai_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: grou_ai_database
+    environment:
+      - POSTGRES_USER=grou_user
+      - POSTGRES_PASSWORD=grou_password
+      - POSTGRES_DB=grou_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
