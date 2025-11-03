@@ -96,7 +96,7 @@ export default function ManageUsersPage() {
                                     <td className="p-4">{user.email}</td>
                                     <td className="p-4 capitalize">{user.role}</td>
                                     <td className="p-4 flex items-center">
-                                        <Link href={`/admin/users/${user.id}/edit`} className="text-blue-400 hover:underline">
+                                        <Link href={`/admin/users/edit/${user.id}`} className="text-blue-400 hover:underline">
                                             Edit
                                         </Link>
                                         <button
