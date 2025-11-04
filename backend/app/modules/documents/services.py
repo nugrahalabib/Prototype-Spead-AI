@@ -9,6 +9,7 @@ from . import models, schemas
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
+from huggingface_hub import snapshot_download
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
@@ -19,8 +20,22 @@ from app.modules.workspaces import services as workspace_services
 from app.modules.conversations import models as conversation_models
 
 UPLOAD_DIRECTORY = "/app/uploads"
+
+# Path to the model directory
+model_dir = "backend/models/all-MiniLM-L6-v2"
+
+# Check if the model exists, if not, download it
+if not os.path.exists(model_dir):
+    print(f"Model not found at {model_dir}, downloading...")
+    snapshot_download(
+        repo_id="sentence-transformers/all-MiniLM-L6-v2",
+        local_dir=model_dir,
+        local_dir_use_symlinks=False
+    )
+    print("Model downloaded successfully.")
+
 embeddings = HuggingFaceEmbeddings(
-    model_name="/app/models/all-MiniLM-L6-v2",
+    model_name=model_dir,
     model_kwargs={'device': 'cpu'},
     encode_kwargs={'normalize_embeddings': False}
 )
