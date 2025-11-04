@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import BaseSettings
 
 class Settings(BaseSettings):
     # API Key ini bersifat opsional. Jika tidak ada di .env, nilainya akan None.
@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     # --- TAMBAHKAN DEKLARASI BARU DI SINI ---
     TAVILY_API_KEY: str | None = None
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
 
 settings = Settings()
