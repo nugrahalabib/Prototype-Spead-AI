@@ -10,7 +10,6 @@ pgvector==0.2.2
 
 # Data Validation & Settings
 pydantic[email]==1.10.12
-pydantic-settings==2.0.3
 
 # Security & Authentication
 passlib[bcrypt]==1.7.4
