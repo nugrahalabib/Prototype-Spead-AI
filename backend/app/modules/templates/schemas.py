@@ -1,5 +1,5 @@
 # backend/app/modules/templates/schemas.py
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 from .models import TemplateLevel # Import Enum yang kita buat
 
@@ -31,5 +31,4 @@ class Template(TemplateBase):
     workspace_id: int
     creator_id: int
 
-    class Config:
-        from_attributes = True # Dulu orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

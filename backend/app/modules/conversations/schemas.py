@@ -1,5 +1,5 @@
 # backend/app/modules/conversations/schemas.py
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import List, Optional
 from datetime import datetime
 from .models import MessageRole, ModuleType # <-- 1. Import Enum baru
@@ -15,8 +15,7 @@ class ConversationChunk(ConversationChunkBase):
     id: int
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class ConversationBase(BaseModel):
     title: str
@@ -34,8 +33,7 @@ class Conversation(ConversationBase):
     workspace_id: int
     chunks: List[ConversationChunk] = []
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class ConversationUpdate(BaseModel):
     title: Optional[str] = None
