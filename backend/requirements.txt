@@ -20,13 +20,13 @@ python-jose[cryptography]
 python-multipart
 pypdf
 
-# AI & Machine Learning
-langchain
-langchain-core
-langchain-community
-langchain-google-genai
+# AI & Machine Learning - Pinning to a consistent, modern ecosystem
+langchain==0.2.5
+langchain-core==0.2.9
+langchain-community==0.2.4
+langchain-google-genai==1.0.3
+langchain-openai==0.1.7
 langchain-huggingface
-langchain-openai
 langchain-text-splitters
 sentence-transformers
 torch
