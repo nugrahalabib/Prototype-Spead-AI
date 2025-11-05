@@ -1,5 +1,5 @@
 # backend/app/modules/workspaces/schemas.py
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import List, Optional
 
 # --- SKEMA BARU UNTUK UPDATE KONTEKS INTI ---
@@ -14,8 +14,7 @@ class User(BaseModel):
     email: str
     role: str
     
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class WorkspaceBase(BaseModel):
     company_name: str
@@ -35,8 +34,7 @@ class Workspace(WorkspaceBase):
     core_context: Optional[str] = None # <-- DAN TAMBAHKAN INI
     users: List[User] = []
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Update skema User agar bisa menampilkan data workspace
 User.model_rebuild()

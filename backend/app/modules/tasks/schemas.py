@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 class TaskBase(BaseModel):
     text: str
@@ -15,5 +15,4 @@ class Task(TaskBase):
     completed: bool
     owner_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

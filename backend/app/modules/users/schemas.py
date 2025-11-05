@@ -1,5 +1,5 @@
 # backend/app/modules/users/schemas.py
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
 from typing import Optional
 # Kita butuh skema dari workspaces sekarang
 from app.modules.workspaces.schemas import Workspace
@@ -33,8 +33,7 @@ class AIConstitution(AIConstitutionBase):
     id: int
     user_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # --- SKEMA USERCREATE & USER (DIROMBAK) ---
 
@@ -67,8 +66,8 @@ class User(BaseModel):
     welcome_screen_viewed: bool # <-- Pastikan ini juga ada dari perbaikan kita sebelumnya
     workspace_id: int
     constitution: Optional[AIConstitution] = None
-    class Config:
-        from_attributes = True
+
+    model_config = ConfigDict(from_attributes=True)
 
 class Token(BaseModel):
     access_token: str
