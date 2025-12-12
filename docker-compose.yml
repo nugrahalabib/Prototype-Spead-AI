@@ -6,6 +6,9 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/app
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - TAVILY_API_KEY=${TAVILY_API_KEY:-}
     # Baris pemasang interkom
     extra_hosts:
       - "host.docker.internal:host-gateway"

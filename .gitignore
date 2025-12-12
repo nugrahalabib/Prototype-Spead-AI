@@ -1,0 +1,24 @@
+# Docker override files (contains secrets)
+docker-compose.override.yml
+
+# Docker volumes
+postgres_data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Environment files
+*.env
+.env.local
+.env.*.local
